@@ -10,7 +10,6 @@ const ParticleBackground = () => {
   const MOUSE_RADIUS = 130;
   const MOUSE_FORCE = 0.6;
   const CONNECTION_DIST = 110;
-  const COLORS = ['#00f5ff', '#7c3aed', '#a855f7', '#00ff88', '#0099cc'];
 
   const createParticle = useCallback((canvas) => {
     const colorSet = [

@@ -5,42 +5,40 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
-import Achievements from './components/Achievements';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
-import Contact from './components/Contact';
+import Achievements from './components/Achievements';
 import LeetCode from './components/LeetCode';
+import Contact from './components/Contact';
+import CertificateModal from './components/CertificateModal';
+import { PROFILE } from './data/portfolioData';
+
+const PHASES = [
+  'Initializing systems...',
+  'Loading particle engine...',
+  'Compiling portfolio...',
+  'Ready!',
+];
 
 const LoadingScreen = ({ onDone }) => {
   const [progress, setProgress] = useState(0);
-  const [phase, setPhase] = useState(0);
-  const phases = [
-    'Initializing systems...',
-    'Loading particle engine...',
-    'Compiling portfolio...',
-    'Ready!',
-  ];
+
+  const phase =
+    progress < 30 ? 0 : progress < 60 ? 1 : progress < 90 ? 2 : 3;
 
   useEffect(() => {
     const timer = setInterval(() => {
       setProgress((p) => {
         if (p >= 100) {
           clearInterval(timer);
-          setTimeout(onDone, 300);
+          setTimeout(onDone, 180);
           return 100;
         }
-        return p + 2;
+        return p + 5;
       });
-    }, 30);
+    }, 25);
     return () => clearInterval(timer);
   }, [onDone]);
-
-  useEffect(() => {
-    if (progress < 30) setPhase(0);
-    else if (progress < 60) setPhase(1);
-    else if (progress < 90) setPhase(2);
-    else setPhase(3);
-  }, [progress]);
 
   return (
     <div
@@ -56,7 +54,6 @@ const LoadingScreen = ({ onDone }) => {
         fontFamily: 'var(--font-mono)',
       }}
     >
-      {/* Logo */}
       <div
         style={{
           fontSize: '3rem',
@@ -65,33 +62,31 @@ const LoadingScreen = ({ onDone }) => {
           WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
           backgroundClip: 'text',
-          marginBottom: '2rem',
+          marginBottom: '1.75rem',
           fontFamily: 'var(--font-sans)',
           letterSpacing: '-0.03em',
         }}
       >
-        YR
+        {PROFILE.shortLogo}
       </div>
 
-      {/* Phase text */}
       <div
         style={{
           fontSize: '0.75rem',
           color: 'var(--cyan)',
           letterSpacing: '0.15em',
-          marginBottom: '1.5rem',
+          marginBottom: '1.25rem',
           minHeight: '1.2em',
         }}
       >
-        {phases[phase]}
+        {PHASES[phase]}
       </div>
 
-      {/* Progress bar */}
       <div
         style={{
           width: '200px',
           height: '2px',
-          background: 'rgba(255,255,255,0.05)',
+          background: 'rgba(255,255,255,0.06)',
           borderRadius: '2px',
           overflow: 'hidden',
           marginBottom: '0.75rem',
@@ -104,7 +99,7 @@ const LoadingScreen = ({ onDone }) => {
             background: 'linear-gradient(90deg, var(--cyan), var(--purple-bright))',
             borderRadius: '2px',
             boxShadow: '0 0 10px rgba(0,245,255,0.5)',
-            transition: 'width 0.05s linear',
+            transition: 'width 0.04s linear',
           }}
         />
       </div>
@@ -120,33 +115,29 @@ const Footer = () => (
   <footer className="footer">
     <div className="footer-logo">&lt;YR/&gt;</div>
     <p className="footer-text">
-      Designed &amp; Built with <span className="footer-heart">♥</span> by Yash Rawat
+      Designed &amp; Built with <span className="footer-heart">♥</span> by {PROFILE.name}
     </p>
-    <p className="footer-text" style={{ marginTop: '0.5rem', fontSize: '0.7rem' }}>
-      Galgotias University · Computer Science (AI/ML) · 2024–25
+    <p className="footer-text" style={{ marginTop: '0.45rem', fontSize: '0.7rem' }}>
+      {PROFILE.university} · B.Tech CSE (AI/ML) · Immediate Joiner
     </p>
   </footer>
 );
 
 function App() {
   const [loaded, setLoaded] = useState(false);
+  const [activeCertificate, setActiveCertificate] = useState(null);
 
   return (
     <>
       {!loaded && <LoadingScreen onDone={() => setLoaded(true)} />}
 
-      <div className="app" style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.5s ease' }}>
-        {/* Background layers */}
+      <div className="app" style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.45s ease' }}>
         <ParticleBackground />
         <div className="grid-overlay" />
-
-        {/* Custom cursor */}
         <CustomCursor />
 
-        {/* Navigation */}
         <Navbar />
 
-        {/* Main content */}
         <main>
           <Hero />
 
@@ -154,24 +145,31 @@ function App() {
           <About />
 
           <div className="section-divider" />
-          <Experience />
-
-          <div className="section-divider" />
-          <Achievements />
+          <Experience onSelectCertificate={setActiveCertificate} />
 
           <div className="section-divider" />
           <Projects />
 
           <div className="section-divider" />
           <Skills />
+
           <div className="section-divider" />
-          <LeetCode username="yashrawat2006" />  {/* ← Replace with your username */}
+          <Achievements onSelectCertificate={setActiveCertificate} />
+
+          <div className="section-divider" />
+          <LeetCode username="yashrawat2006" />
 
           <div className="section-divider" />
           <Contact />
         </main>
 
         <Footer />
+
+        <CertificateModal
+          key={activeCertificate?.id || 'closed'}
+          certificate={activeCertificate}
+          onClose={() => setActiveCertificate(null)}
+        />
       </div>
     </>
   );

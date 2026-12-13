@@ -1,48 +1,53 @@
-import { useEffect, useRef } from 'react';
+import { useRef, useState } from 'react';
+import { Check, Copy, FileText } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './SocialIcons';
+import useReveal from '../hooks/useReveal';
+import { PROFILE } from '../data/portfolioData';
 
-const useInView = (ref, threshold = 0.1) => {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-          }
-        });
-      },
-      { threshold }
-    );
+const CODE_LINES = [
+  { ln: '1', parts: [{ cls: 'code-kw', text: 'const ' }, { cls: 'code-var', text: 'engineer' }, { cls: 'code-op', text: ' = {' }] },
+  { ln: '2', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'name' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"Yash Rawat"' }, { cls: 'code-op', text: ',' }] },
+  { ln: '3', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'availability' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"Immediate Joiner"' }, { cls: 'code-op', text: ',' }] },
+  { ln: '4', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'education' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"B.Tech CSE (AI/ML) · 7.4 CGPA"' }, { cls: 'code-op', text: ',' }] },
+  { ln: '5', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'primaryLang' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"C++ / Python / JS / Go"' }, { cls: 'code-op', text: ',' }] },
+  { ln: '6', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'coreStack' }, { cls: 'code-op', text: ': [' }] },
+  { ln: '7', parts: [{ cls: '', text: '    ' }, { cls: 'code-str', text: '"FastAPI & Node.js"' }, { cls: 'code-op', text: ', ' }, { cls: 'code-str', text: '"MongoDB & Redis"' }, { cls: 'code-op', text: ',' }] },
+  { ln: '8', parts: [{ cls: '', text: '    ' }, { cls: 'code-str', text: '"PyTorch & YOLOv8"' }, { cls: 'code-op', text: ', ' }, { cls: 'code-str', text: '"Qwen2.5-VL & Gemini"' }] },
+  { ln: '9', parts: [{ cls: '', text: '  ' }, { cls: 'code-op', text: '],' }] },
+  { ln: '10', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'internships' }, { cls: 'code-op', text: ': [' }, { cls: 'code-str', text: '"OICL (AI)"' }, { cls: 'code-op', text: ', ' }, { cls: 'code-str', text: '"3W (Backend)"' }, { cls: 'code-op', text: '],' }] },
+  { ln: '11', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'milestone' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"SIH 2024 Finalist @ IIT-Gn"' }] },
+  { ln: '12', parts: [{ cls: 'code-op', text: '};' }] },
+];
 
-    const elements = ref.current?.querySelectorAll('.reveal');
-    elements?.forEach((el) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(30px)';
-      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-      observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [ref, threshold]);
-};
+const CORE_PILLS = [
+  'PyTorch',
+  'FastAPI',
+  'Node.js',
+  'MongoDB',
+  'Redis',
+  'PostgreSQL',
+  'YOLOv8',
+  'MediaPipe',
+  'React.js',
+  'Docker',
+  'Gemini / Qwen2.5-VL',
+  'C++ (DSA)',
+];
 
 const About = () => {
   const sectionRef = useRef(null);
-  useInView(sectionRef);
+  const [copied, setCopied] = useState(false);
+  useReveal(sectionRef);
 
-  const codeLines = [
-    { ln: '1', parts: [{ cls: 'code-kw', text: 'const ' }, { cls: 'code-var', text: 'developer' }, { cls: 'code-op', text: ' = {' }] },
-    { ln: '2', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'name' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"Yash Rawat"' }, { cls: 'code-op', text: ',' }] },
-    { ln: '3', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'role' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"CS Undergrad (AI/ML)"' }, { cls: 'code-op', text: ',' }] },
-    { ln: '4', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'university' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"Galgotias University"' }, { cls: 'code-op', text: ',' }] },
-    { ln: '5', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'email' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"yashrawat5549@gmail.com"' }, { cls: 'code-op', text: ',' }] },
-    { ln: '6', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'passion' }, { cls: 'code-op', text: ': [' }] },
-    { ln: '7', parts: [{ cls: '', text: '    ' }, { cls: 'code-str', text: '"AI/ML Systems"' }, { cls: 'code-op', text: ', ' }, { cls: 'code-str', text: '"Web Dev"' }] },
-    { ln: '8', parts: [{ cls: '', text: '    ' }, { cls: 'code-str', text: '"Real-time Apps"' }, { cls: 'code-op', text: ',' }] },
-    { ln: '9', parts: [{ cls: '', text: '  ' }, { cls: 'code-op', text: '],' }] },
-    { ln: '10', parts: [{ cls: '', text: '  ' }, { cls: 'code-var', text: 'achievement' }, { cls: 'code-op', text: ': ' }, { cls: 'code-str', text: '"SIH 2024 Finalist"' }] },
-    { ln: '11', parts: [{ cls: 'code-op', text: '};' }] },
-  ];
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
+  };
 
   return (
     <section id="about" className="section" ref={sectionRef}>
@@ -54,18 +59,47 @@ const About = () => {
         </div>
 
         <div className="about-grid">
-          {/* Code Block */}
-          <div className="about-code-block reveal" style={{ transitionDelay: '0.1s' }}>
-            <div className="code-dots">
-              <span /><span /><span />
+          <div className="about-code-block reveal" style={{ transitionDelay: '0.08s' }}>
+            <div className="about-code-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <div className="code-dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <span className="code-filename">engineer.profile.ts</span>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.68rem',
+                  color: copied ? 'var(--green)' : 'var(--cyan)',
+                  background: 'rgba(0, 245, 255, 0.06)',
+                  border: '1px solid rgba(0, 245, 255, 0.2)',
+                  borderRadius: '6px',
+                  padding: '0.25rem 0.6rem',
+                }}
+                data-hover
+              >
+                {copied ? <Check size={12} /> : <Copy size={12} />}
+                {copied ? 'Email Copied' : 'Copy Email'}
+              </button>
             </div>
-            <div className="code-content">
-              {codeLines.map((line) => (
+
+            <div>
+              {CODE_LINES.map((line) => (
                 <div key={line.ln} className="code-line">
                   <span className="code-ln">{line.ln}</span>
                   <span>
                     {line.parts.map((part, i) => (
-                      <span key={i} className={part.cls}>{part.text}</span>
+                      <span key={i} className={part.cls}>
+                        {part.text}
+                      </span>
                     ))}
                   </span>
                 </div>
@@ -73,66 +107,68 @@ const About = () => {
             </div>
           </div>
 
-          {/* Text Content */}
-          <div className="about-content reveal" style={{ transitionDelay: '0.2s' }}>
-            <h3>Building the Future, One Line at a Time</h3>
+          <div className="about-content reveal" style={{ transitionDelay: '0.16s' }}>
+            <h3>Low-Latency Backends &amp; Applied Vision Systems</h3>
             <p>
-              I'm a Computer Science undergraduate specializing in{' '}
-              <span style={{ color: 'var(--cyan)' }}>AI/ML</span> at Galgotias University.
-              I'm passionate about creating real-world solutions through technology —
-              from AI-powered image retrieval systems to real-time chat applications
-              and computer vision pipelines for automated damage assessment.
+              I&apos;m a Computer Science (AI/ML) undergraduate at{' '}
+              <span style={{ color: 'var(--cyan)' }}>Galgotias University</span> and an{' '}
+              <span style={{ color: 'var(--green)' }}>immediate joiner</span> focused on building
+              production-grade systems where <strong style={{ color: 'var(--text-primary)' }}>low-latency backends</strong> meet{' '}
+              <strong style={{ color: 'var(--text-primary)' }}>real-time computer vision and structured LLMs</strong>.
             </p>
             <p>
-              As a{' '}
-              <span style={{ color: 'var(--purple-bright)' }}>Backend Developer Intern</span>{' '}
-              at 3W Business Pvt. Limited, I engineered real-time chat facilities using Socket.io
-              for bidirectional messaging and live notifications.
+              As an <span style={{ color: 'var(--amber)' }}>AI Engineer Intern</span> at{' '}
+              <strong style={{ color: 'var(--text-primary)' }}>The Oriental Insurance Company Ltd.</strong> (Jul–Sep 2026),
+              I designed and delivered a two-stage <strong style={{ color: 'var(--text-primary)' }}>YOLOv8 + ResNet-50</strong>{' '}
+              vehicle damage assessment and repair-cost estimation pipeline for Motor Claims.
             </p>
             <p>
-              Currently, I'm working as a{' '}
-              <span style={{ color: 'var(--orange)' }}>Data Scientist Intern</span>{' '}
-              at The Oriental Insurance Company, building an AI-powered car damage assessment system
-              using YOLOv8 for part detection and fine-tuned ResNet-50 for damage severity classification.
-            </p>
-            <p>
-              I'm also a{' '}
-              <span style={{ color: 'var(--green)' }}>Smart India Hackathon 2024 Finalist</span>{' '}
-              (Problem Statement ID: 1727) at IIT Gandhinagar, where I built an AI-Based
-              Misplaced Item Detection System using Hugging Face vision models.
+              Previously, as a <span style={{ color: 'var(--purple-bright)' }}>Backend Developer Intern</span> at{' '}
+              <strong style={{ color: 'var(--text-primary)' }}>3W Business Pvt. Limited</strong> (Nov 2024–Feb 2025),
+              I engineered a Socket.IO real-time messaging and live notification module, and I represented our team as a{' '}
+              <span style={{ color: 'var(--orange)' }}>Smart India Hackathon 2024 Finalist</span> (PSID: 1727) at IIT Gandhinagar.
             </p>
 
             <div className="about-highlights">
-              {['Python', 'React.js', 'Node.js', 'FastAPI', 'MongoDB', 'YOLOv8', 'TensorFlow', 'OpenCV'].map((tech) => (
-                <span key={tech} className="tag">{tech}</span>
+              {CORE_PILLS.map((tech) => (
+                <span key={tech} className="tag">
+                  {tech}
+                </span>
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: '1rem', marginTop: '2rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '0.85rem', marginTop: '1.85rem', flexWrap: 'wrap' }}>
               <a
-                href="https://www.linkedin.com/in/yash-rawat0947/"
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+                data-hover
+                style={{ padding: '0.65rem 1.25rem', fontSize: '0.78rem' }}
+              >
+                <FileText size={15} />
+                View Resume
+              </a>
+              <a
+                href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline"
                 data-hover
-                style={{ padding: '0.6rem 1.25rem', fontSize: '0.8rem' }}
+                style={{ padding: '0.65rem 1.25rem', fontSize: '0.78rem' }}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z M4 6a2 2 0 100-4 2 2 0 000 4z" />
-                </svg>
+                <LinkedinIcon size={15} />
                 LinkedIn
               </a>
               <a
-                href="https://github.com/YashRawat0947"
+                href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline"
                 data-hover
-                style={{ padding: '0.6rem 1.25rem', fontSize: '0.8rem' }}
+                style={{ padding: '0.65rem 1.25rem', fontSize: '0.78rem' }}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
+                <GithubIcon size={15} />
                 GitHub
               </a>
             </div>
